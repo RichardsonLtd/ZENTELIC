@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: chronor-cloud
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run db:init && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
